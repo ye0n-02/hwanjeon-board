@@ -14,6 +14,11 @@ class IGError(RuntimeError):
     pass
 
 
+class PublishUncertain(IGError):
+    """media_publish가 에러를 돌려줬지만 실제로는 올라갔을 수 있는 경우.
+    (예: "Application request limit reached"인데 게시물은 올라감)"""
+
+
 def _api(path: str) -> str:
     return f"https://{HOST}/{VERSION}/{path}"
 
@@ -41,7 +46,7 @@ def _wait_ready(container: str, token: str, timeout: int = 300) -> None:
             return
         if st in ("ERROR", "EXPIRED"):
             raise IGError(f"미디어 처리 실패: {container} {st}")
-        time.sleep(5)
+        time.sleep(10)  # 너무 자주 물으면 앱 호출 한도에 걸린다
     raise IGError(f"미디어 처리 시간 초과: {container}")
 
 
@@ -63,5 +68,24 @@ def publish_carousel(user_id: str, token: str, media: list[dict], caption: str) 
         _wait_ready(cid, token)
     parent = _call("POST", f"{user_id}/media", token, media_type="CAROUSEL", children=",".join(children), caption=caption)
     _wait_ready(parent["id"], token)
-    res = _call("POST", f"{user_id}/media_publish", token, creation_id=parent["id"])
-    return res["id"]
+    try:
+        res = _call("POST", f"{user_id}/media_publish", token, creation_id=parent["id"])
+        return res["id"]
+    except IGError as e:
+        publish_err = e
+    # 에러가 나도 실제로는 게시된 경우가 있다. 다시 올리면 중복이 되니까 확인부터 한다.
+    time.sleep(30)
+    try:
+        st = _call("GET", parent["id"], token, fields="status_code").get("status_code")
+    except IGError as e:
+        raise PublishUncertain(f"{publish_err} / 게시 여부 확인 실패: {e}") from publish_err
+    if st != "PUBLISHED":
+        raise publish_err  # 확실히 안 올라감: 다시 시도해도 됨
+    try:
+        recent = _call("GET", f"{user_id}/media", token, fields="id,caption", limit="5").get("data", [])
+        for m in recent:
+            if (m.get("caption") or "").strip() == caption.strip():
+                return m["id"]
+    except IGError:
+        pass
+    raise PublishUncertain(f"{publish_err} / 컨테이너는 PUBLISHED인데 게시물 id를 못 찾음")

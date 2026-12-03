@@ -133,7 +133,17 @@ def cmd_publish(args) -> int:
     for m in media:
         wait_public(m["url"])
     from . import instagram
-    mid = instagram.publish_carousel(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], media, caption)
+    try:
+        mid = instagram.publish_carousel(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], media, caption)
+    except instagram.PublishUncertain as e:
+        # 올라갔을 가능성이 높으니 기록을 남겨서 다음 실행이 중복 게시하지 않게 한다.
+        # 실제로 안 올라간 게 확인되면 posted.json을 지우고 다시 실행하면 된다.
+        print(f"게시 여부 불확실 (중복 방지를 위해 게시 완료로 기록): {e}")
+        (folder / "posted.json").write_text(json.dumps(
+            {"media_id": None, "uncertain": True, "error": str(e), "at": datetime.now(KST).isoformat()},
+            ensure_ascii=False), encoding="utf-8")
+        out("posted", "uncertain")
+        return 1
     (folder / "posted.json").write_text(json.dumps({"media_id": mid, "at": datetime.now(KST).isoformat()}), encoding="utf-8")
     out("posted", mid)
     return 0

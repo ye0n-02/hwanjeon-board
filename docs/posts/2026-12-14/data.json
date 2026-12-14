@@ -1,0 +1,72 @@
+{
+ "day": "2026-12-14",
+ "files": [
+  "01.jpg",
+  "01.mp4",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "pick": "CHF",
+ "rows": [
+  {
+   "code": "JPY",
+   "today_s": "824.82",
+   "delta_s": "▲ 8.29",
+   "verdict": "싼 편",
+   "pct": 25
+  },
+  {
+   "code": "USD",
+   "today_s": "1,331.50",
+   "delta_s": "▲ 11.90",
+   "verdict": "보통",
+   "pct": 35
+  },
+  {
+   "code": "EUR",
+   "today_s": "1,436.42",
+   "delta_s": "▲ 16.13",
+   "verdict": "싼 편",
+   "pct": 18
+  },
+  {
+   "code": "CHF",
+   "today_s": "1,543.41",
+   "delta_s": "▲ 18.39",
+   "verdict": "싼 편",
+   "pct": 12
+  },
+  {
+   "code": "CNY",
+   "today_s": "199.39",
+   "delta_s": "▲ 1.66",
+   "verdict": "싼 편",
+   "pct": 28
+  },
+  {
+   "code": "TWD",
+   "today_s": "40.28",
+   "delta_s": "▲ 0.35",
+   "verdict": "보통",
+   "pct": 32
+  },
+  {
+   "code": "THB",
+   "today_s": "39.21",
+   "delta_s": "▲ 0.47",
+   "verdict": "보통",
+   "pct": 35
+  },
+  {
+   "code": "PHP",
+   "today_s": "20.78",
+   "delta_s": "▲ 0.20",
+   "verdict": "싼 편",
+   "pct": 28
+  }
+ ]
+}

@@ -3387,5 +3387,54 @@
    "round": 1,
    "time": "08:24"
   }
+ },
+ "2026-12-29": {
+  "rates": {
+   "USD": {
+    "base": 1336.7,
+    "cash_buy": 1360.09,
+    "cash_sell": 1313.31
+   },
+   "JPY": {
+    "base": 821.7,
+    "cash_buy": 836.07,
+    "cash_sell": 807.33
+   },
+   "EUR": {
+    "base": 1426.26,
+    "cash_buy": 1454.64,
+    "cash_sell": 1397.88
+   },
+   "CNY": {
+    "base": 199.91,
+    "cash_buy": 209.9,
+    "cash_sell": 189.92
+   },
+   "THB": {
+    "base": 39.27,
+    "cash_buy": 41.23,
+    "cash_sell": 36.92
+   },
+   "TWD": {
+    "base": 40.41,
+    "cash_buy": 45.7,
+    "cash_sell": 36.37
+   },
+   "PHP": {
+    "base": 20.77,
+    "cash_buy": 22.84,
+    "cash_sell": 19.07
+   },
+   "CHF": {
+    "base": 1545.23,
+    "cash_buy": 1575.67,
+    "cash_sell": 1514.79
+   }
+  },
+  "meta": {
+   "date": "2026-12-29",
+   "round": 1,
+   "time": "08:24"
+  }
  }
 }
